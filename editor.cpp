@@ -292,19 +292,23 @@ static void gotoBlock(cell blk) {
 
 static void doFind(int next) {
     if (findBuf[0] == 0) { return; }
-    int ln = line;
-    do {
-        ln += next ? 1 : -1;
-        if (ln < 0) { ln = MAX_LINE; }
-        if (MAX_LINE < ln) { ln = 0; }
+    int ln = line, c = off+1;
+    while (1) {
         char *cp = &EDCH(ln,0);
         cp[MAX_COL] = 0;
-        int c = strFind(cp, findBuf);
+        int f = strFind(cp+c, findBuf);
         cp[MAX_COL] = 32;
-        if (0 <= c) {
-            line = ln; off = c;
+        if (0 <= f) {
+            line = ln; off = c+f;
+            return;
+        } else {
+            ln += next ? 1 : -1;
+            if (ln < 0) { ln = MAX_LINE; }
+            if (MAX_LINE < ln) { ln = 0; }
+            if (ln == line) { return; }
+            c = 0;
         }
-    } while (ln != line);
+    };
 }
 
 static void edFind() {
