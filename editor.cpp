@@ -290,7 +290,27 @@ static void gotoBlock(cell blk) {
     edRdBlk(); // line = off = 0;
 }
 
-static void doFind(int next) {
+static void doFindBack() {
+    if (findBuf[0] == 0) { return; }
+    int ln = line, c = off-1;
+    while (1) {
+        char *cp = &EDCH(ln, 0);
+        cp[MAX_COL] = 0;
+        int f = strFindBack(cp + c, findBuf, cp);
+        cp[MAX_COL] = 32;
+        if (f <= 0) {
+            line = ln; off = c+f;
+            return;
+        }
+        else {
+            if (--ln < 0) { ln = MAX_LINE; }
+            if (ln == line) { return; }
+            c = MAX_COL-1;
+        }
+    }
+}
+
+static void doFindFwd(int next) {
     if (findBuf[0] == 0) { return; }
     int ln = line, c = off+1;
     while (1) {
@@ -302,13 +322,12 @@ static void doFind(int next) {
             line = ln; off = c+f;
             return;
         } else {
-            ln += next ? 1 : -1;
-            if (ln < 0) { ln = MAX_LINE; }
+            ++ln;
             if (MAX_LINE < ln) { ln = 0; }
             if (ln == line) { return; }
             c = 0;
         }
-    };
+    }
 }
 
 static void edFind() {
@@ -317,7 +336,7 @@ static void edFind() {
     toCmd(); ClearEOL();
     if (strEqI(findBuf,"/")) { findBuf[0]=0; }
     isShow = 1;
-    doFind(1);
+    doFindFwd(1);
 }
 
 static void execForth(const char *cmd) {
@@ -463,8 +482,8 @@ static int processEditorChar(int c) {
         BCASE 'l': mvRight();
         BCASE 'M': mv(-4,0);
         BCASE 'm': mv(4,0);
-        BCASE 'N': doFind(0);
-        BCASE 'n': doFind(1);
+        BCASE 'N': doFindBack();
+        BCASE 'n': doFindFwd(1);
         BCASE 'o': mvNextLine(); insertLine(line, -1); insertMode();
         BCASE 'O': insertLine(line, -1); insertMode();
         BCASE 'p': mvNextLine(); insertLine(line, -1); putLine(line);

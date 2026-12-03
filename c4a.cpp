@@ -276,14 +276,23 @@ int strEqN(const char *s, const char *d, cell num) {
 	return 0;
 }
 
-int strFind(const char *in, const char *lf) {
-    int c=-1, f=0, ln = strLen(lf);
-	if (ln == 0) { return c; }
-    while (*in) {
-        if (strEqN(in, lf, ln)) { return f; }
-        in++; f++;
+int strFind(const char *str, const char *lookFor) {
+    int len = strLen(lookFor), offSet = 0;
+	if (len == 0) { return -1; }
+    while (*str) {
+        if (strEqN(str, lookFor, len)) { return offSet; }
+        str++; offSet++;
     }
-    return c;
+    return -1;
+}
+
+int strFindBack(char *str, char *lookFor, char *stopAt) {
+    int len = strLen(lookFor), offSet = 0;
+    while (str >= stopAt) {
+        if (strEqN(str, lookFor, len)) { return offSet; }
+        str--; offSet--;
+	}
+    return 1;
 }
 
 void strCpy(char *d, const char *s) {
