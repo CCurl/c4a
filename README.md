@@ -85,15 +85,15 @@
 ```C
 // Change these for the system/board
 // These work for the RPi Pico 2 and the Teensy 4.0
-#define MEM_SZ       320*1024
+#define MEM_SZ       320*1024      // I use 8MB for PCs
 #define CODE_SLOTS   NUM_BITS      // Values larger are inline numbers
 #define STK_SZ             31      // Data stack size
 #define NUM_TASKS           8      // Number of tasks
-#define NAME_LEN           11      // Size of dict-entry is (2+1+1+NAME_LEN+1)
+#define NAME_LEN           11      // Size of dict-entry: (2+1+1+NAME_LEN+1)
 #define NUM_BLOCKS         50      // Number of "disk" blocks
 #define EOL_CHAR           13      // Carriage Return
-#define CELL_T          int64_t    // Can be either 32 or 64 bits
-#define CELL_SZ             8
+#define CELL_T          int32_t    // Can be either 32 or 64 bits
+#define CELL_SZ             4
 ```
 
 ## c4a memory areas
